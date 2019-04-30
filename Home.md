@@ -16,3 +16,16 @@ Ideas
  3. dist/OS updates available or packages held back
 
 * should check last time package manager was updated
+* policies should look like 
+Latest
+`curl`
+Major
+`curl 7`
+Minor
+`curl 7.52`
+Patch
+`curl 7.52.1`
+Starting point
+`curl ~>7.52`
+
+`dpkg-query -Wf '${Package;-40}${Priority}\n' | sort -b -k2,2 -k1,1`
