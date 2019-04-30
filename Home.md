@@ -16,7 +16,7 @@ Ideas
  3. dist/OS updates available or packages held back
 
 * should check last time package manager was updated
-* policies should look like 
+* package version specific policies should look like 
 Latest
 `curl`
 Major
@@ -27,5 +27,21 @@ Patch
 `curl 7.52.1`
 Starting point
 `curl ~>7.52`
-
+* freshness policies should look like
+```
+monthly:
+  package:
+    - curl
+  priority:
+    - standard
+    - extra
+weekly:
+  python
+immediately:
+  priority:
+    - required
+  origin:
+    - security
+```
 `dpkg-query -Wf '${Package;-40}${Priority}\n' | sort -b -k2,2 -k1,1`
+`sudo unattended-upgrade -d --dry-run`
