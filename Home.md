@@ -51,6 +51,10 @@ dpkg-query -Wf '${Package;-40}${Priority}\n' | sort -b -k2,2 -k1,1
 # show what will autoupdate
 sudo unattended-upgrade -d --dry-run
 
-# get available updates
+# get available updates debian apt
 apt list --upgradable | sed s/]/''/g |  awk '!/List/ {print $1, $2, $6}'
+
+# todo arch pacman
+
+# todo rhel yum
 ```
