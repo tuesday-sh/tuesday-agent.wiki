@@ -57,4 +57,6 @@ apt list --upgradable | sed s/]/''/g |  awk '!/List/ {print $1, $2, $6}'
 # todo arch pacman
 
 # todo rhel yum
+
+# todo gentoo portage
 ```
