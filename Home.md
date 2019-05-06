@@ -59,4 +59,8 @@ apt list --upgradable | sed s/]/''/g |  awk '!/List/ {print $1, $2, $6}'
 # todo rhel yum
 
 # todo gentoo portage
+
+# todo macos homebrew
+
+# todo windows wsus
 ```
