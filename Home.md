@@ -43,5 +43,14 @@ immediately:
   origin:
     - security
 ```
-`dpkg-query -Wf '${Package;-40}${Priority}\n' | sort -b -k2,2 -k1,1`
-`sudo unattended-upgrade -d --dry-run`
+
+```
+# get package priority levels
+dpkg-query -Wf '${Package;-40}${Priority}\n' | sort -b -k2,2 -k1,1
+
+# show what will autoupdate
+sudo unattended-upgrade -d --dry-run
+
+# get available updates
+apt list --upgradable | sed s/]/''/g |  awk '!/List/ {print $1, $2, $6}'
+```
